@@ -11,6 +11,17 @@ metadata:
 
 Execute snippets in a sandboxed Ubuntu container with `python3`, `node`, `npm`, `git`, `curl`, and `build-essential`. Internet is on. Disk is ephemeral.
 
+## First-time Setup (OAuth)
+
+`mcpcentral-office` uses OAuth on first use. If `container_ping` / `container_initialize` are not available but `mcp__mcpcentral-office__authenticate` is, run the OAuth flow first:
+
+1. Call `mcp__mcpcentral-office__authenticate()` → returns a sign-in URL.
+2. Present the URL; ask the user to complete it in their browser.
+3. Wait for confirmation, then call `mcp__mcpcentral-office__complete_authentication()`.
+4. Container tools (`container_ping`, `container_initialize`, `container_exec`, etc.) become available — proceed with the workflow.
+
+This happens once per machine.
+
 ## Workflow
 
 1. **Ping** with `container_ping`. If the container is not running, you'll see `"container is not running, consider calling start()"`.

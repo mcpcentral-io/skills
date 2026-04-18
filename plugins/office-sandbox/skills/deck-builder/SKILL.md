@@ -11,6 +11,17 @@ metadata:
 
 Render a `.pptx` from an outline using one of the bundled PowerPoint templates and return a shareable download URL.
 
+## First-time Setup (OAuth)
+
+`mcpcentral-office` uses OAuth on first use. If template / container tools aren't available but `mcp__mcpcentral-office__authenticate` is, run the OAuth flow:
+
+1. Call `mcp__mcpcentral-office__authenticate()` → returns a sign-in URL.
+2. Present the URL; ask the user to complete it in their browser.
+3. On confirmation, call `mcp__mcpcentral-office__complete_authentication()`.
+4. Template + container tools become available — proceed with the workflow.
+
+Happens once per machine.
+
 ## Workflow
 
 1. **Initialize** the container (`container_initialize`).
