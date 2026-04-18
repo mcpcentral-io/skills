@@ -38,7 +38,7 @@ Related (not consulted): <filename>, <filename>
 
 ## Gotchas
 
-- **Empty library is normal for new users.** If `list_projects` returns `total: 0` and `search_documents` returns no hits, say so explicitly and offer the `knowledge-onboard` skill — don't fabricate answers.
+- **Empty library is normal for new users.** Detect via `list_documents(limit: 1)` returning `total: 0` (NOT via `list_projects` — that endpoint always returns `total: 0` even when documents exist). If empty and `search_documents` also returns no hits, say so explicitly and offer the `knowledge-onboard` skill — don't fabricate answers.
 - **`search` vs `search_documents`.** `search_documents` returns previews and summaries (richer); `search` is leaner. Default to `search_documents`.
 - **Quality scores are 0-100.** Below ~60 the document was probably extracted poorly (scanned PDF, JS-heavy page) — quote with caution.
 - **`find_related_documents` traversal can explode.** `max_hops` defaults to 1 — don't bump above 2 unless explicitly answering "what's downstream of this".

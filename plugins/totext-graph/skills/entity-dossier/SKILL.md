@@ -47,6 +47,8 @@ Open questions to research: <2-3 followups based on co-occurrence patterns>
 - **`find_entity_connections` requires ≥2 entities.** It's the wrong shape for "what does X co-occur with"; use it when the user already named two or more entities ("docs that mention both Anthropic and Google").
 - **No date-range filter on entities.** If the user asks for "what I've read about X this year", you have to filter the document list yourself by `created_at`.
 - **Topic entities can be very fuzzy.** "AI safety" and "ai safety" may be two entries — explore both before claiming completeness.
+- **Low-quality documents don't contribute entities.** Documents with `quality_score < 60` (e.g. JS-rendered SPA pages with empty extracted text) are silently skipped by the entity extractor. If a known-relevant doc isn't appearing in `get_entity_documents`, check its quality_score in `list_documents` — re-ingesting via `totext-local` first (which has the Exa→Firecrawl→Jina fallback) often fixes it.
+- **`company` and `person` entity types may be empty in fresh accounts.** Entity extraction depends on what's been ingested — a library of generic Wikipedia articles will surface `topic` entities (Machine learning, Deep learning) but few `company` ones. If `explore_entities(entity_type="company")` returns 0, fall back to `explore_entities(search="<name>")` without a type filter, or to a `search_documents` text search.
 
 ## Examples
 

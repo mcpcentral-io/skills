@@ -26,7 +26,7 @@ Get content into the graph and confirm it's properly indexed.
 
 ### C) Post-ingest verification
 
-1. **`list_projects`** → confirm doc count went up.
+1. **`list_documents(limit: 1)`** → use the `total` field to confirm doc count went up. (Do NOT use `list_projects` — it always returns `total: 0` regardless of how many documents exist.)
 2. **`explore_entities(limit=20)`** → quick sanity check that entities are being extracted.
 3. **If entities look sparse** (or after a bulk re-import), call **`rebuild_graph_edges`** to recompute similarity / cites / mentions edges. This is expensive — confirm with the user before invoking.
 4. Optionally **`cleanup_orphaned_vectors`** if the user has been deleting documents — frees vector storage.
