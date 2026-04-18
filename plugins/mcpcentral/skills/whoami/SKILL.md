@@ -18,6 +18,19 @@ A thin identity helper around `mcpcentral-mcp-gateway`. Two MCP tools, two read-
 - "Do I have admin / write / read permission?"
 - Before any other skill performs an action that depends on plan or permissions (e.g., a future skill that gates expensive operations behind `mcp.admin`).
 
+## First-time Setup (OAuth)
+
+The `mcpcentral-mcp-gateway` server uses OAuth on first use. Detect pre-auth state and complete the flow before calling data tools:
+
+1. **Check available tools.** If `mcp__mcpcentral-mcp-gateway__get_user_info` is *not* available but `mcp__mcpcentral-mcp-gateway__authenticate` *is*, the gateway is connected but unauthenticated.
+2. **Call `mcp__mcpcentral-mcp-gateway__authenticate()`** — returns an authentication URL.
+3. **Present the URL to the user** and ask them to complete sign-in in their browser.
+4. **Wait for the user to confirm** they finished.
+5. **Call `mcp__mcpcentral-mcp-gateway__complete_authentication()`** — gateway exposes `get_user_info` / `get_tenant_info` for this session.
+6. **Retry the workflow below.**
+
+This happens once per machine. After the first successful `complete_authentication`, subsequent sessions skip straight to step 1 of the workflow.
+
 ## Workflow
 
 1. Call `mcp__mcpcentral-mcp-gateway__get_user_info()` (no parameters).
@@ -64,6 +77,7 @@ if "mcp.admin" not in permissions:
 
 ## Gotchas
 
+- **Pre-auth state is silent.** If only `authenticate` and `complete_authentication` are visible, the gateway is connected but unauthenticated — don't claim "MCP server unavailable", run the OAuth flow above instead.
 - **Both fields can return "Not configured" / "Not available".** When `customerId`, `subdomain`, `companyName`, or `plan` come back as those literal strings, treat them as missing — don't display them as real values.
 - **`isServiceUser: true` is normal for OAuth-service tokens.** Don't flag it as a security issue; it just means the token was issued via the OAuth-service flow rather than a human login.
 - **Permissions are coarse.** `mcp.read / write / admin` is the full set today. There is no per-server or per-tool ACL — assume any granted permission applies to every server reachable from this tenant.

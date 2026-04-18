@@ -1,10 +1,10 @@
 ---
 name: totext-local
 description: "Universal local content extraction and summarization. Extracts text from images (OCR), audio/video (transcription), PDFs, Office docs, JSON, Markdown, and URLs, then summarizes with a model selected at runtime via mcpcentral-llm-info. Use when asked to: (1) extract text from any file type, (2) transcribe audio/video, (3) OCR images or screenshots, (4) summarize documents or web content, (5) process batches of files, (6) convert content to text. Pairs with totext-graph for cloud knowledge-graph storage."
-compatibility: "Requires local-vision MCP (or Ollama with qwen2.5-vl), mcp-ollama or another summarizer backend, Python 3.x, and EXA_API_KEY for URL extraction. Summarization model is selected at runtime via mcpcentral-llm-info; falls back to qwen3:latest if the registry is unreachable. Optional: FIRECRAWL_API_KEY for JS-heavy URL extraction."
+compatibility: "Auto-wires only mcpcentral-llm-info (for summarization-model routing). Extraction backends are third-party MCP servers that the user installs separately: local-vision (image OCR), mcp-ollama (local model inference, plus `ollama serve`), exa-mcp-server (URL extraction). If any backend is missing, the skill falls back to native Claude (Claude reads images / summarizes text directly) and tags output with metadata.summarizer.source = \"claude-native\". Stock install: works for everything via Claude-native; with the third-party backends installed, work shifts to those for speed/cost. Python 3.x required for the bundled scripts."
 metadata:
   author: mcpcentral.io
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # totext-local
@@ -53,20 +53,33 @@ If the `mcpcentral-llm-info` server is unreachable, the script falls back to a s
 
 ## MCP Server Requirements
 
+This plugin **only auto-wires `mcpcentral-llm-info`** (cloud, used by `pick_summarizer.py`). The execution backends below are **third-party** — install only the ones you want; the skill falls back to Claude-native for any backend that's missing.
+
 ```bash
-# Vision OCR (local)
+# Image OCR (third-party)
 claude mcp add -s project local-vision local-vision serve .
 
-# Summarization backends (local)
+# Local model inference (third-party)
 uvx mcp-ollama
+# (also requires `ollama serve` running with at least one model pulled)
 
-# URL extraction
+# URL extraction (third-party)
 /plugin marketplace add exa-labs/exa-mcp-server
-
-# Model routing (cloud — bundled with this plugin via mcpcentral-llm-info)
 ```
 
 See `references/mcp-setup.md` for full setup including optional Firecrawl, local-stt-mcp, MarkItDown, and Docling.
+
+### Claude-native Fallback
+
+If a backend isn't installed, the skill swaps that step for native Claude:
+
+| Missing backend | Fallback |
+|---|---|
+| `local-vision` MCP | Claude reads the image directly via the multimodal API. Set `metadata.summarizer.source = "claude-native"`. |
+| `mcp-ollama` | Claude generates the summary in-context using the loaded prompt. Set `metadata.summarizer.source = "claude-native"`. |
+| `exa-mcp-server` (and Firecrawl, and Jina Reader unreachable) | Use Claude's WebFetch on the URL. Set `metadata.summarizer.source = "claude-native"`. |
+
+The skill stays usable on a stock install — it's just slower / more expensive than dedicated backends.
 
 ## Processing Workflow
 
@@ -155,6 +168,7 @@ Output directory: `/Users/cam/Downloads/to-text-skills-output/output/` (legacy p
 - **Output directory is created automatically.** `scripts/save_output.py` uses `mkdir(parents=True, exist_ok=True)`.
 - **Model picks are cached per session.** `pick_summarizer.py` writes a small JSON cache so a batch of 100 files makes one llm-info call, not 100.
 - **Vision picks require `vision: true`.** Don't accept a recommendation that lacks vision capability for image inputs — fall back to the static map.
+- **No third-party backend is installed by default.** On a stock plugin install only `mcpcentral-llm-info` is wired. Everything still works via Claude-native fallback — but if the user wants local / fast / free OCR or summarization, they need to install `local-vision`, `mcp-ollama`, and/or `exa-mcp-server` separately. Always tell the user which backend served the request via `metadata.summarizer.source`.
 
 ## References
 

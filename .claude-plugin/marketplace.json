@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "MCPCentral plugins: MCP server discovery, local content extraction with model routing, identity, LLM model registry, personal knowledge graph, sandboxed execution + decks, and end-to-end research workflows",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "mcpcentral",
-      "description": "MCP server discovery (mcp-registry), universal local content extraction with runtime model routing (totext-local), and identity introspection (whoami)",
-      "source": "./",
+      "description": "MCP server discovery (mcp-registry), universal local content extraction with runtime model routing (totext-local), and identity introspection (whoami). Auto-wires mcpcentral-registry, mcpcentral-mcp-gateway, and mcpcentral-llm-info; OAuth-on-first-use for the first two.",
+      "source": "./plugins/mcpcentral",
       "strict": false,
       "skills": [
         "./skills/mcp-registry",

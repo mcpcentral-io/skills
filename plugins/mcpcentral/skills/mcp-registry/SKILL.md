@@ -16,6 +16,8 @@ Discover and search MCP servers using two real data sources:
 1. **Official MCP Registry** (`registry.modelcontextprotocol.io`) — canonical source for server metadata, versions, packages, transport config, and environment variables. Public, no auth required.
 2. **MCPCentral** (`mcpcentral.io`) — enrichment data: GitHub stars, npm downloads, editorial picks. Paginated bulk endpoint.
 
+This skill works **without authentication** — both data sources are public HTTP endpoints (`fetch` / `WebFetch`). The bundled `mcpcentral-registry` MCP server adds semantic / hybrid search (`search_tools`, `get_tool_schema`, `recommend_tools`) but is **OAuth-gated on first use**: if those tools aren't available but `mcp__mcpcentral-registry__authenticate` is, call `authenticate` → present the returned URL → on user confirmation call `complete_authentication`. After that the semantic-search tools become available. Falling back to the REST endpoints below works fine if the user prefers not to authenticate.
+
 ## Gotchas
 
 - **Server names contain `/` and must be URL-encoded.** Names like `io.github.owner/server-name` must be encoded as `io.github.owner%2Fserver-name` in URL path segments. Forgetting this causes 404 "Endpoint not found" errors.
