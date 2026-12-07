@@ -1,6 +1,6 @@
 ---
 name: model-migrate
-description: "Generate a migration guide between two LLMs (e.g. gpt-4o → claude-sonnet-4-6, or claude-3-5-sonnet → claude-opus-4-7). Reports pricing delta, capability gains/losses, prompt-caching parity, context-window changes, and SDK-level concerns. Use when the user asks 'how do I migrate from X to Y', 'what changes if I switch from A to B', 'compare these two models for me'."
+description: "Generate a migration guide between two LLMs (e.g. gpt-5.4 → claude-sonnet-4-6, or claude-sonnet-4-6 → claude-opus-4-7). Reports pricing delta, capability gains/losses, prompt-caching parity, context-window changes, and SDK-level concerns. Use when the user asks 'how do I migrate from X to Y', 'what changes if I switch from A to B', 'compare these two models for me'."
 compatibility: "Requires the mcpcentral-llm-info MCP server (auto-wired by the llm-info plugin)."
 metadata:
   author: mcpcentral.io
@@ -15,7 +15,7 @@ Side-by-side migration report for two specific models, grounded in registry data
 
 1. **Parse the from / to models** from the user's prompt. Disambiguate provider if ambiguous (e.g. "claude-sonnet" → ask which version).
 2. **Call `get_model`** on each side. Two parallel calls.
-3. **Optionally call `compare_pricing`** with the model_family (e.g. `claude-4`) to surface adjacent options the user didn't explicitly ask about.
+3. **Optionally call `compare_pricing`** with the model_family (e.g. `claude-4.6`) to surface adjacent options the user didn't explicitly ask about.
 4. **Render the diff** (see template below).
 5. **Flag SDK-level migration concerns** based on `message_format` and `extra_headers` deltas.
 
@@ -61,8 +61,8 @@ End with a 2-3 sentence summary: net win, net loss, or trade-off, and the one th
 
 ## Examples
 
-**User:** "Migrate from gpt-4o to claude-sonnet-4-6."
-→ `get_model("openai", "gpt-4o")` + `get_model("anthropic", "claude-sonnet-4-6")` in parallel → render diff.
+**User:** "Migrate from gpt-5.4 to claude-sonnet-4-6."
+→ `get_model("openai", "gpt-5.4")` + `get_model("anthropic", "claude-sonnet-4-6")` in parallel → render diff.
 
-**User:** "I'm on claude-3-5-sonnet, should I move to claude-opus-4-7?"
-→ Both `get_model` calls + `compare_pricing(model_family="claude-4")` to surface Sonnet 4.6 as a middle option.
+**User:** "I'm on claude-sonnet-4-6, should I move to claude-opus-4-7?"
+→ Both `get_model` calls + `compare_pricing(model_family="claude-4.6")` to surface Sonnet 4.6 as a middle option.

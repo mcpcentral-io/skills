@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I'm sending ~1M input and 200K output tokens per call, 100 calls a day, expecting 70% cache hit rate. Compare claude-haiku-4-5, claude-sonnet-4-6, and gpt-4o-mini.",
+      "prompt": "I'm sending ~1M input and 200K output tokens per call, 100 calls a day, expecting 70% cache hit rate. Compare claude-haiku-4-5, claude-sonnet-4-6, and gpt-5.4-mini.",
       "expected_output": "A sorted cost table with monthly cost per model, applying the cache discount only to models with supports_prompt_caching, and a 'cheapest viable' recommendation.",
       "assertions": [
         "get_model is called for each named model (parallel)",

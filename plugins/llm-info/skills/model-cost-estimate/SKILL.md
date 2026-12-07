@@ -50,7 +50,7 @@ Workload: 1.0M input/call × 200K output/call × 100 calls/day × 70% cache hit
 Model                            input    cache-read   output   monthly cost
 anthropic/claude-haiku-4-5       $0.80    $0.08        $4.00    $XX
 anthropic/claude-sonnet-4-6      $3.00    $0.30        $15.00   $XX
-openai/gpt-4o-mini               $0.15    n/a          $0.60    $XX  (no cache benefit)
+openai/gpt-5.4-mini              $0.15    n/a          $0.60    $XX  (no cache benefit)
 ...
 
 Cheapest viable: <model>  ($XX/month)

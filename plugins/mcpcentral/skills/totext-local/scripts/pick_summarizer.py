@@ -42,14 +42,14 @@ from pathlib import Path
 # Conservative picks that work offline via local Ollama.
 STATIC_FALLBACK = {
     "image":       {"provider_id": "ollama", "model_id": "qwen2.5-vl:latest"},
-    "audio":       {"provider_id": "ollama", "model_id": "qwen3:latest"},
-    "video":       {"provider_id": "ollama", "model_id": "qwen3:latest"},
-    "pdf":         {"provider_id": "ollama", "model_id": "qwen3:latest"},
-    "office":      {"provider_id": "ollama", "model_id": "qwen3:latest"},
-    "spreadsheet": {"provider_id": "ollama", "model_id": "qwen3:latest"},
-    "data":        {"provider_id": "ollama", "model_id": "qwen3:latest"},
-    "text":        {"provider_id": "ollama", "model_id": "qwen3:latest"},
-    "url":         {"provider_id": "ollama", "model_id": "qwen3:latest"},
+    "audio":       {"provider_id": "ollama", "model_id": "gemma4:latest"},
+    "video":       {"provider_id": "ollama", "model_id": "gemma4:latest"},
+    "pdf":         {"provider_id": "ollama", "model_id": "gemma4:latest"},
+    "office":      {"provider_id": "ollama", "model_id": "gemma4:latest"},
+    "spreadsheet": {"provider_id": "ollama", "model_id": "gemma4:latest"},
+    "data":        {"provider_id": "ollama", "model_id": "gemma4:latest"},
+    "text":        {"provider_id": "ollama", "model_id": "gemma4:latest"},
+    "url":         {"provider_id": "ollama", "model_id": "gemma4:latest"},
 }
 
 LARGE_DOC_BYTES = 50 * 1024  # >50KB → prefer analysis use_case

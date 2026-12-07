@@ -9,7 +9,7 @@ metadata:
 
 # totext-local
 
-Extract text from any input type and generate AI summaries. The summarization model is **selected at runtime** by `mcpcentral-llm-info` based on input type and size — no more hardcoded `qwen3:latest`.
+Extract text from any input type and generate AI summaries. The summarization model is **selected at runtime** by `https://mcp.llm-info.mcpcentral.io/mcp` based on input type and size — no more hardcoded `gemma4:latest`.
 
 For cloud knowledge-graph storage, semantic search, entity extraction, and citation traversal, use the sibling `totext-graph` plugin.
 
@@ -49,7 +49,7 @@ For cloud knowledge-graph storage, semantic search, entity extraction, and citat
 
 Default `budget_tier` is `low`. Override on the CLI: `pick_summarizer.py image --budget medium`.
 
-If the `mcpcentral-llm-info` server is unreachable, the script falls back to a static map (`image → qwen2.5-vl:latest`, everything else → `qwen3:latest`) so the skill keeps working offline.
+If the `mcpcentral-llm-info` server is unreachable, the script falls back to a static map (`image → qwen2.5-vl:latest`, everything else → `qemma4:latest`) so the skill keeps working offline.
 
 ## MCP Server Requirements
 
@@ -99,7 +99,7 @@ The skill stays usable on a stock install — it's just slower / more expensive 
 scripts/pick_summarizer.py <content_type> [--size-bytes N] [--budget low|medium|high]
 ```
 
-Returns JSON like `{"provider_id": "ollama-cloud", "model_id": "qwen3:latest", "rationale": "...", "source": "llm-info"}` or `{... "source": "fallback"}` if the registry was unreachable.
+Returns JSON like `{"provider_id": "ollama-cloud", "model_id": "gemma4:latest", "rationale": "...", "source": "llm-info"}` or `{... "source": "fallback"}` if the registry was unreachable.
 
 ### Step 3: Select Prompt
 
@@ -149,7 +149,6 @@ Run `scripts/save_output.py` to save:
 - Per-file JSON: `{timestamp}_{filename}.json`
 - Batch report: `batch_{timestamp}.json`
 
-Output directory: `/Users/cam/Downloads/to-text-skills-output/output/` (legacy path, retained for continuity with existing data).
 
 ## Error Handling
 
@@ -157,7 +156,7 @@ Output directory: `/Users/cam/Downloads/to-text-skills-output/output/` (legacy p
 - **Graceful fallbacks**: Try alternative methods before failing
 - **Clear error objects**: Return `{"error": "message", "metadata": {...}}` for failures
 - **Unsupported extensions**: If the file extension is not in the Input Routing table, immediately return the error object
-- **Model routing failure**: If both `mcpcentral-llm-info` and the static fallback yield nothing usable, default to `qwen3:latest` and log `metadata.summarizer.source = "hardcoded"`
+- **Model routing failure**: If both `mcpcentral-llm-info` and the static fallback yield nothing usable, default to `gemma4:latest` and log `metadata.summarizer.source = "hardcoded"`
 
 ## Gotchas
 
